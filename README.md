@@ -1,82 +1,205 @@
-# Project Architecture
+# 🚀 Real-Time Forum
 
-The application follows a **Clean Architecture** design.
-
----
-
-## Design Principles
-
-The architecture is structured around the following core principles:
-
-1. **Separation of Concerns**  
-   Each component is responsible for a single, well-defined aspect of the system. This improves maintainability and readability by reducing coupling between unrelated functionality.
-
-2. **Dependency Inversion**  
-   The design enforces a hierarchical dependency flow. Higher-level layers depend on abstractions (interfaces) defined by lower-level (inner) layers rather than concrete implementations. This allows for easier testing, flexibility, and substitution of infrastructure details without affecting core business logic.
+A modern, full-stack forum application with real-time chat capabilities built with **Clean Architecture** principles.
 
 ---
 
-## Layers Overview
+## ✨ Features
 
-The architecture is divided into **three main layers**, organized from the most fundamental (inner) to the most implementation-specific (outer):
+### Core Forum Functionality
+- **User Authentication** — Secure registration and login with password hashing
+- **Create & Browse Posts** — Share ideas and discussions with the community
+- **Comments & Interactions** — Engage with posts through comments and reactions
+- **Category Organization** — Posts organized by topics and categories
+- **Search & Filtering** — Easily find posts by keywords and categories
 
----
-
-### 1. Domain Layer
-
-**Purpose:**  
-Contains the core business entities and models that define the fundamental concepts of the system.
-
-**Characteristics:**
-
-- Does _not_ depend on any other layer.
-- Contains only pure business rules and data structures.
-- No external dependencies.
-
-**Examples of Entities:**
-
-- `UserModel`
-- `PostModel`
-- Other domain-specific structs or classes.
+### Real-Time Chat
+- **One-to-One Messaging** — Real-time direct messaging between users
+- **WebSocket Support** — Instant message delivery and online presence
+- **Chat History** — Full message history with pagination
+- **Unread Indicators** — Track unread messages with counters
+- **Online Status** — See which users are currently online
+- **Mark as Read** — Track read/unread state for conversations
 
 ---
 
-k
+## 🛠️ Tech Stack
 
-### 2. Application Layer
+### Backend
+- **Language:** Go 1.24.4
+- **Database:** SQLite 3
+- **Real-Time:** WebSocket (gorilla/websocket)
+- **Security:** bcrypt password hashing, bcryptx crypto package
+- **Architecture:** Clean Architecture with Dependency Inversion
 
-**Purpose:**  
-Defines all the use cases and application-specific operations. This is where business workflows are implemented by orchestrating the entities from the Domain layer.
+### Frontend
+- **HTML/CSS/JavaScript** — Vanilla web stack
+- **WebSocket Client** — For real-time chat communication
 
-**Characteristics:**
-
-- Depends only on the Domain layer.
-- Contains application logic and use case definitions.
-- Does not include infrastructure concerns such as frameworks or databases.
-
-**Examples of Use Cases:**
-
-- Creating, updating, or deleting posts (CRUD operations)
-- User registration or authentication logic.
+### DevOps & Tools
+- **Docker** — Containerization support
+- **Docker Compose** — Multi-container orchestration
+- **Linting:** ESLint with Prettier
+- **Build System:** Makefile for efficient builds
 
 ---
 
-### 3. Infrastructure Layer
+## 🏗️ Architecture
 
-**Purpose:**  
-Connects the application to external resources and delivery mechanisms, such as web servers, databases, file systems, or APIs.
+The application follows **Clean Architecture** principles with three distinct layers:
 
-**Characteristics:**
+### Domain Layer
+- Core business entities and models
+- No external dependencies
+- Pure business rules
 
-- Depends on the Application layer to invoke business workflows.
-- Implements interfaces defined in inner layers to fulfill dependencies.
-- Contains adapters, frameworks, and runtime infrastructure.
+### Application Layer
+- Use case implementations
+- Business logic orchestration
+- No infrastructure concerns
 
-**Examples of Responsibilities:**
-
-- HTTP handlers and request routing
-- Dependency injection setup
+### Infrastructure Layer
+- HTTP handlers and routing
 - Database repositories
-- Server configuration.
+- WebSocket management
+- Server configuration
+
+### Key Design Principles
+✓ **Separation of Concerns** — Each component has a single responsibility  
+✓ **Dependency Inversion** — Higher layers depend on abstractions  
+✓ **Testability** — Loose coupling enables comprehensive testing  
+✓ **Maintainability** — Clear structure improves long-term maintenance
 
 ---
+
+## 🚀 Quick Start
+
+### Prerequisites
+- Go 1.24.4 or higher
+- Docker & Docker Compose (optional)
+- Node.js (for frontend tools)
+
+### Local Setup
+
+```bash
+# Clone the repository
+git clone https://platform.zone01.gr/git/geoikonomou/real-time-forum.git
+cd real-time-forum
+
+# Install dependencies
+go mod download
+
+# Build the project
+make build
+
+# Run the server
+./cmd/server/main
+```
+
+### Docker Setup
+
+```bash
+# Start with Docker Compose
+docker-compose up -d
+
+# Access the application
+open http://localhost:8080
+```
+
+---
+
+## 📁 Project Structure
+
+```
+.
+├── cmd/                          # Command-line entry points
+│   └── server/                   # Server application
+├── internal/                      # Private application code
+│   ├── domain/                   # Domain layer (business logic)
+│   ├── app/                      # Application layer (use cases)
+│   ├── infra/                    # Infrastructure layer (adapters)
+│   ├── bootstrap/                # Application initialization
+│   ├── config/                   # Configuration management
+│   └── pkg/                      # Internal utilities
+├── frontend/                      # Frontend static files
+├── db/                           # Database migrations & schemas
+├── docker-compose.yml            # Docker Compose configuration
+└── Makefile                      # Build and development tasks
+```
+
+---
+
+## 🔌 API Endpoints
+
+### Authentication
+- `POST /api/v1/auth/register` — Register new user
+- `POST /api/v1/auth/login` — Login with credentials
+
+### Posts
+- `GET /api/v1/posts` — List all posts with filters
+- `POST /api/v1/posts` — Create new post
+- `GET /api/v1/posts/:id` — Get post details
+- `POST /api/v1/posts/:id/comments` — Add comment
+
+### Chat
+- `POST /api/v1/chat/init` — Initialize or retrieve conversation
+- `GET /api/v1/chat/users` — Get chat user list with online status
+- `WebSocket /ws/chat` — Real-time messaging connection
+
+---
+
+## 💬 Development
+
+### Code Quality
+```bash
+# Lint JavaScript/TypeScript
+npm run lint
+
+# Fix linting issues
+npm run lint:fix
+
+# Format code
+npm run format
+
+# Check formatting
+npm run format:check
+```
+
+### Build
+```bash
+# Build the project
+make build
+
+# Run with hot-reload
+make dev
+```
+
+---
+
+## 📚 Documentation
+
+- **[Architecture Details](./README_ARCHITECTURE.md)** — Deep dive into the Clean Architecture implementation
+- **[Chat Feature Specification](./CHAT_FEATURE.md)** — Complete WebSocket protocol and chat implementation
+- **[API Reference](./backend_api_reference.md)** — Detailed API documentation
+- **[Docker Setup](./DOCKER_SETUP.md)** — Container configuration guide
+
+---
+
+## 📄 License
+
+ISC License — See [LICENSE](./LICENSE) file for details
+
+---
+
+## 👨‍💻 Contributing
+
+We welcome contributions! Please:
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+---
+
+**Built with ❤️ using Clean Architecture principles**
